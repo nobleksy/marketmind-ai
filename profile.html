@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Profile | MarketMind AI</title>
+<style>
+body {
+  margin: 0;
+  padding: 25px;
+  background: #0b1020;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 550px;
+  margin: auto;
+}
+h1 { color: #8b83ff; }
+p { color: #b8c1d9; }
+label {
+  display: block;
+  margin-top: 18px;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 1px solid #39415c;
+  border-radius: 7px;
+  background: #151d32;
+  color: white;
+  box-sizing: border-box;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: #635bff;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Business Intelligence Profile</h1>
+<p>Tell us about your business so your Strategic Growth Advisor can understand your goals.</p>
+
+<form>
+<label>Business Name</label>
+<input type="text" placeholder="Enter business name" required>
+
+<label>Industry</label>
+<select required>
+<option value="">Choose your industry</option>
+<option>Retail</option>
+<option>Technology</option>
+<option>Fashion</option>
+<option>Food and Beverage</option>
+<option>Healthcare</option>
+<option>Education</option>
+<option>Other</option>
+</select>
+
+<label>Website or Social Media Link</label>
+<input type="url" placeholder="https://example.com">
+
+<label>Products or Services</label>
+<textarea rows="3" placeholder="What does your business sell?" required></textarea>
+
+<label>Target Customers</label>
+<textarea rows="3" placeholder="Who usually buys from you?" required></textarea>
+
+<label>Main Marketing Challenge</label>
+<textarea rows="3" placeholder="What is your biggest marketing problem?" required></textarea>
+
+<button type="submit">Submit Business Profile</button>
+</form>
+</div>
+</body>
+</html>
