@@ -1,53 +1,376 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MarketMind AI | Strategic Growth Advisor</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0b1020;
-      color: white;
-      text-align: center;
-    }
-    header {
-      padding: 25px;
-      font-size: 24px;
-      font-weight: bold;
-    }
-    main {
-      padding: 70px 20px;
-    }
-    h1 {
-      font-size: 42px;
-    }
-    p {
-      color: #b8c1d9;
-      font-size: 18px;
-      line-height: 1.6;
-    }
-    button {
-      background: #635bff;
-      color: white;
-      border: 0;
-      padding: 16px 25px;
-      border-radius: 8px;
-      font-size: 16px;
-      margin-top: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarketMind AI | Smarter Marketing. Bigger Growth.</title>
+<meta name="description" content="MarketMind AI helps businesses grow through AI marketing intelligence, content creation and business automation.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #09090B;
+  color: #F8FAFC;
+  line-height: 1.6;
+}
+
+:root {
+  --cyan: #06B6D4;
+  --purple: #6366F1;
+  --muted: #A1A1AA;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  border-bottom: 1px solid #22232B;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.logo span {
+  background: linear-gradient(90deg,var(--cyan),var(--purple));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 105px 7% 90px;
+  background: radial-gradient(ellipse at top, #17204b 0%, #09090B 60%);
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  padding: 7px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  line-height: 1.15;
+  max-width: 850px;
+  margin: auto;
+}
+
+.gradient {
+  background: linear-gradient(90deg,var(--cyan),var(--purple));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 22px auto 30px;
+  font-size: 17px;
+}
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(100deg,var(--cyan),var(--purple));
+  color: white;
+  padding: 14px 25px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+}
+
+.btn:hover { opacity: .85; }
+
+.section {
+  padding: 75px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 22px;
+}
+
+.card {
+  background: #12131B;
+  border: 1px solid #272938;
+  padding: 28px;
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-5px);
+}
+
+.card .icon {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about {
+  background: #10111A;
+}
+
+.about-content {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-content p {
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+.steps {
+  max-width: 750px;
+  margin: auto;
+}
+
+.step {
+  padding: 20px;
+  margin-bottom: 15px;
+  background: #12131B;
+  border-left: 3px solid var(--cyan);
+  border-radius: 7px;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.audit {
+  text-align: center;
+  background: linear-gradient(120deg,#101D36,#17133A);
+  border-top: 1px solid #272938;
+  border-bottom: 1px solid #272938;
+}
+
+.audit p {
+  color: #C4C4D0;
+  margin: 15px auto 25px;
+  max-width: 600px;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 12px auto 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #272938;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .nav-links { display: none; }
+  .hero { padding: 75px 6%; }
+  .section { padding: 60px 6%; }
+  .section-heading h2 { font-size: 28px; }
+}
+</style>
 </head>
+
 <body>
-  <header>MarketMind AI</header>
-  <main>
-    <h1>Grow Smarter with AI.</h1>
-    <p>Your AI-powered Strategic Growth Advisor.</p>
-    <p>Understand your marketing. Discover opportunities. Build a smarter business.</p>
-    <a href="profile.html">
-  <button>Get Started</button>
-    </a>
-  </main>
+
+<nav>
+  <div class="logo">MarketMind <span>AI.</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="tag">AI-POWERED MARKETING AGENCY</div>
+
+  <h1>
+    Smarter Marketing.<br>
+    <span class="gradient">Bigger Growth.</span>
+  </h1>
+
+  <p>
+    We help businesses attract more customers,
+    increase sales and grow faster using
+    artificial intelligence and intelligent marketing.
+  </p>
+
+  <a href="#audit" class="btn">
+    Get Your Free AI Marketing Audit →
+  </a>
+</section>
+
+<section class="section" id="services">
+  <div class="section-heading">
+    <h2>What We <span class="gradient">Do</span></h2>
+    <p>Intelligent solutions designed to move your business forward.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>AI Marketing Intelligence</h3>
+      <p>
+        Discover marketing weaknesses, identify
+        opportunities and uncover smarter ways
+        to attract customers.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🚀</div>
+      <h3>AI Content & Campaign Creation</h3>
+      <p>
+        Create engaging marketing content,
+        powerful campaigns and strategies
+        that connect with your audience.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚙️</div>
+      <h3>AI Business Automation</h3>
+      <p>
+        Automate repetitive tasks, customer
+        communication and follow-ups to
+        save time and improve efficiency.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="about-content">
+    <div class="tag">ABOUT MARKETMIND AI</div>
+    <h2>Growth Should Be <span class="gradient">Intelligent.</span></h2>
+    <p>
+      We believe every business deserves access
+      to smarter marketing. MarketMind AI combines
+      artificial intelligence, creativity and
+      business strategy to help companies
+      unlock their growth potential.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <h2>How We <span class="gradient">Work</span></h2>
+    <p>A simple process built around your business.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <h3>01. Understand Your Business</h3>
+      <p>We learn about your business, customers and goals.</p>
+    </div>
+
+    <div class="step">
+      <h3>02. Analyse & Identify Opportunities</h3>
+      <p>We examine your marketing and identify areas to improve.</p>
+    </div>
+
+    <div class="step">
+      <h3>03. Build Your Growth Strategy</h3>
+      <p>We create practical marketing and automation solutions.</p>
+    </div>
+
+    <div class="step">
+      <h3>04. Improve & Grow</h3>
+      <p>We monitor results and identify further opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section audit" id="audit">
+  <div class="tag">START GROWING SMARTER</div>
+  <h2>Is Your Marketing <span class="gradient">Working?</span></h2>
+  <p>
+    Discover what's holding your business back.
+    Request a free AI marketing audit and receive
+    a personalized growth report.
+  </p>
+  <a href="#contact" class="btn">Request Your Free Audit →</a>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="section-heading">
+    <h2>Let's Grow <span class="gradient">Together.</span></h2>
+    <p>
+      Ready to take your business to the next level?
+      Let's talk about your growth.
+    </p>
+  </div>
+
+  <a href="mailto:YOUR_EMAIL_HERE" class="btn">
+    Contact MarketMind AI →
+  </a>
+</section>
+
+<footer>
+  <div class="logo">MarketMind <span>AI.</span></div>
+  <p>Smarter Marketing. Bigger Growth.</p>
+  <p>© 2026 MarketMind AI. All rights reserved.</p>
+</footer>
+
 </body>
 </html>
+ 
