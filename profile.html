@@ -1,84 +1,248 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Business Profile | MarketMind AI</title>
+<title>Business Intelligence Profile | MarketMind AI</title>
 <style>
-body {
+* {
+  box-sizing: border-box;
   margin: 0;
-  padding: 25px;
-  background: #0b1020;
-  color: white;
+  padding: 0;
+}
+body {
+  background: #080b18;
+  color: #fff;
   font-family: Arial, sans-serif;
+  padding: 35px 18px;
 }
 .container {
-  max-width: 550px;
+  max-width: 680px;
   margin: auto;
 }
-h1 { color: #8b83ff; }
-p { color: #b8c1d9; }
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 35px;
+}
+.logo span {
+  color: #398bff;
+}
+.tag {
+  color: #8b82ff;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+h1 {
+  font-size: 34px;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+h1 span {
+  color: #8880ff;
+}
+.intro {
+  color: #aeb5c9;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+.progress {
+  height: 5px;
+  background: #20263b;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+.progress div {
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(90deg,#06b6d4,#7965ff);
+  border-radius: 10px;
+}
+.form-card {
+  background: #11172a;
+  border: 1px solid #252e49;
+  border-radius: 16px;
+  padding: 25px;
+}
+h2 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+.sub {
+  color: #929bb3;
+  font-size: 14px;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
 label {
   display: block;
-  margin-top: 18px;
+  font-size: 14px;
+  margin: 20px 0 9px;
+  color: #e2e7f5;
 }
-input, textarea, select {
+input, select, textarea {
   width: 100%;
-  padding: 13px;
-  margin-top: 8px;
-  border: 1px solid #39415c;
-  border-radius: 7px;
-  background: #151d32;
+  padding: 16px;
+  background: #1a2238;
+  border: 1px solid #34405d;
+  border-radius: 9px;
   color: white;
-  box-sizing: border-box;
+  font-size: 15px;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #7771ff;
+}
+textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+input::placeholder, textarea::placeholder {
+  color: #77829d;
 }
 button {
   width: 100%;
-  padding: 15px;
-  margin-top: 25px;
-  background: #635bff;
-  color: white;
+  margin-top: 28px;
+  padding: 17px;
   border: none;
-  border-radius: 7px;
+  border-radius: 10px;
+  color: white;
   font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(100deg,#06b6d4,#6657ed);
+  cursor: pointer;
+}
+.note {
+  text-align: center;
+  color: #8490aa;
+  font-size: 12px;
+  margin-top: 18px;
+  line-height: 1.6;
+}
+footer {
+  text-align: center;
+  color: #737e99;
+  margin-top: 35px;
+  font-size: 13px;
+}
+@media(max-width:480px) {
+  h1 {font-size: 30px;}
+  .form-card {padding: 19px;}
 }
 </style>
 </head>
+
 <body>
 <div class="container">
-<h1>Business Intelligence Profile</h1>
-<p>Tell us about your business so your Strategic Growth Advisor can understand your goals.</p>
 
-<form>
-<label>Business Name</label>
-<input type="text" placeholder="Enter business name" required>
+<div class="logo">MarketMind <span>AI.</span></div>
 
-<label>Industry</label>
-<select required>
+<div class="tag">YOUR BUSINESS STARTS HERE</div>
+
+<h1>Business Intelligence <span>Profile</span></h1>
+
+<p class="intro">
+Tell us about your business. Your Strategic Growth Advisor
+will use this information to understand your goals,
+challenges and marketing opportunities.
+</p>
+
+<div class="progress"><div></div></div>
+
+<div class="form-card">
+
+<h2>Let's understand your business</h2>
+
+<p class="sub">
+Complete your business profile to prepare for your
+personalized Marketing Health Check.
+</p>
+
+<form id="profileForm">
+
+<label>Business Name *</label>
+<input type="text" name="business" placeholder="Enter your business name" required>
+
+<label>Industry *</label>
+<select name="industry" required>
 <option value="">Choose your industry</option>
-<option>Retail</option>
 <option>Technology</option>
-<option>Fashion</option>
+<option>Fashion and Clothing</option>
+<option>Beauty and Cosmetics</option>
+<option>Health and Wellness</option>
 <option>Food and Beverage</option>
-<option>Healthcare</option>
 <option>Education</option>
+<option>Finance</option>
+<option>Real Estate</option>
+<option>E-commerce</option>
+<option>Professional Services</option>
 <option>Other</option>
 </select>
 
 <label>Website or Social Media Link</label>
-<input type="url" placeholder="https://example.com">
+<input type="url" name="website" placeholder="https://example.com">
 
-<label>Products or Services</label>
-<textarea rows="3" placeholder="What does your business sell?" required></textarea>
+<label>Products or Services *</label>
+<textarea name="products" placeholder="What does your business sell or offer?" required></textarea>
 
-<label>Target Customers</label>
-<textarea rows="3" placeholder="Who usually buys from you?" required></textarea>
+<label>Target Customers *</label>
+<textarea name="customers" placeholder="Who usually buys from your business?" required></textarea>
 
-<label>Main Marketing Challenge</label>
-<textarea rows="3" placeholder="What is your biggest marketing problem?" required></textarea>
+<label>What is your main marketing goal? *</label>
+<select name="goal" required>
+<option value="">Choose your main goal</option>
+<option>Get more customers</option>
+<option>Increase sales and revenue</option>
+<option>Build brand awareness</option>
+<option>Improve customer retention</option>
+<option>Grow online presence</option>
+<option>Launch a new product</option>
+</select>
 
-<button type="submit">Submit Business Profile</button>
+<label>Where do you currently market your business?</label>
+<textarea name="channels" placeholder="Example: Instagram, Facebook, TikTok, Google Ads..."></textarea>
+
+<label>What is your biggest marketing challenge? *</label>
+<textarea name="challenge" placeholder="Tell us what is holding your business back..." required></textarea>
+
+<label>Monthly Marketing Budget</label>
+<select name="budget">
+<option value="">Select your budget</option>
+<option>Not currently spending</option>
+<option>Under $100</option>
+<option>$100 – $500</option>
+<option>$500 – $1,000</option>
+<option>$1,000 – $5,000</option>
+<option>Above $5,000</option>
+</select>
+
+<button type="submit">Complete Business Profile →</button>
+
+<p class="note">
+Your business information will help prepare your
+personalized marketing assessment.
+</p>
+
 </form>
 </div>
+
+<footer>
+MarketMind AI · Smarter Marketing. Bigger Growth.
+<br><br>
+© 2026 MarketMind AI. All rights reserved.
+</footer>
+
+</div>
+
+<script>
+document.getElementById("profileForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  alert("Your profile form is working! The secure submission and AI analysis connection is our next development step.");
+});
+</script>
+
 </body>
 </html>
+
